@@ -1,0 +1,55 @@
+@baseUrl = http://127.0.0.1:8001
+
+### 1 Проверка сервера
+GET {{baseUrl}}/health
+
+### 2 Полный каталог
+GET {{baseUrl}}/api/items
+
+### 3 Фильтр по python
+GET {{baseUrl}}/api/items?topic=python
+
+### 4 Фильтр по неизвестной теме
+GET {{baseUrl}}/api/items?topic=unknown
+
+### 5 Создание материала
+POST {{baseUrl}}/api/items
+Content-Type: application/json
+
+{"title": "Проверка POST", "topic": "python"}
+
+### 6 Отказ при пустом названии
+POST {{baseUrl}}/api/items
+Content-Type: application/json
+
+{"title": "   ", "topic": "python"}
+
+### 7 PUT — успех
+PUT {{baseUrl}}/api/items/1
+Content-Type: application/json
+
+{"title": "Обновлённый материал", "topic": "linux"}
+
+### 8 PUT — несуществующий id
+PUT {{baseUrl}}/api/items/999999
+Content-Type: application/json
+
+{"title": "Не важно", "topic": "linux"}
+
+### 9 PUT — пустой title
+PUT {{baseUrl}}/api/items/1
+Content-Type: application/json
+
+{"title": "   ", "topic": "linux"}
+
+### 10 PUT — неверный тип поля
+PUT {{baseUrl}}/api/items/1
+Content-Type: application/json
+
+{"title": 123, "topic": "linux"}
+
+### 11 PUT — нечисловой id
+PUT {{baseUrl}}/api/items/abc
+Content-Type: application/json
+
+{"title": "x", "topic": "y"}
